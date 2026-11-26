@@ -1,0 +1,190 @@
+/* =========================================================
+   1. VARIABLES (custom properties)
+   Defines los colores y medidas UNA vez y los reutilizas.
+   Si quieres cambiar el color principal, lo cambias solo aquí.
+   ========================================================= */
+:root {
+  /* --- Paleta OSCURA (activa) --- */
+  --bg: #1f2618;       /* oliva casi negro: fondo */
+  --surface: #2b3422;  /* oliva oscuro: tarjetas */
+  --text: #ecefdc;     /* crema verdoso: texto principal */
+  --muted: #b4bb9c;    /* salvia: textos secundarios */
+  --accent: #a3b86c;   /* oliva claro: botones, enlaces, etiquetas */
+  --header-bg: rgba(31, 38, 24, 0.9);   /* = --bg con transparencia */
+  --tag-bg: rgba(163, 184, 108, 0.15);  /* = --accent muy suave */
+
+  /* --- Paleta CLARA (para volver a ella, copia estos valores arriba) ---
+  --bg: #f4f1e8;
+  --surface: #e7ead8;
+  --text: #2f3d1f;
+  --muted: #5f6b4e;
+  --accent: #556b2f;
+  --header-bg: rgba(244, 241, 232, 0.9);
+  --tag-bg: rgba(85, 107, 47, 0.12);
+  */
+
+  --radius: 12px;
+  --max-width: 1000px;
+}
+
+/* =========================================================
+   2. RESET BÁSICO
+   Cada navegador trae márgenes propios; los quitamos para que
+   la web se vea igual en todos.
+   box-sizing: border-box hace que el padding NO sume al ancho
+   (si dices width: 100%, mide 100%, no 100% + padding).
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* el menú baja suavemente a cada sección */
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+ul { list-style: none; }
+
+/* Contenedor: limita el ancho en pantallas grandes y deja margen lateral en móvil */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* =========================================================
+   3. ESTILOS "MOBILE-FIRST"
+   Escribimos primero para el MÓVIL (pantalla estrecha) y luego,
+   en la media query del final, ampliamos para pantallas grandes.
+   Es más fácil añadir columnas que quitarlas.
+   ========================================================= */
+
+/* --- Cabecera fija arriba --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--surface);
+  z-index: 10;
+}
+
+.nav {
+  display: flex;               /* flexbox: coloca hijos en fila */
+  flex-wrap: wrap;             /* si no caben, bajan a otra línea (móvil) */
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--text); }
+
+.nav-links { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--accent); }
+
+/* --- Presentación --- */
+.hero { padding-top: 4rem; padding-bottom: 3rem; }
+.eyebrow { color: var(--accent); font-weight: 600; }
+/* clamp(mín, ideal, máx): el tamaño de letra se adapta al ancho de pantalla sin media queries */
+h1 { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.1; }
+.role { font-size: 1.25rem; color: var(--muted); margin: 0.5rem 0 1.25rem; }
+.intro { max-width: 60ch; } /* 60ch ≈ 60 caracteres por línea: lectura cómoda */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* --- Botones --- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.btn:hover { text-decoration: none; opacity: 0.9; }
+.btn-primary { background: var(--accent); color: var(--bg); }
+.btn-ghost { border: 1px solid var(--accent); }
+
+/* --- Secciones y tarjetas --- */
+.section { padding-top: 3rem; padding-bottom: 3rem; }
+/* scroll-margin: que la cabecera fija no tape el título al saltar desde el menú */
+section { scroll-margin-top: 4rem; }
+h2 { font-size: 1.75rem; margin-bottom: 1.5rem; }
+h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+.date, .company { color: var(--muted); font-size: 0.9rem; }
+.company { margin-bottom: 1rem; }
+
+.list { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; }
+.list li { margin-bottom: 0.35rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.tags li {
+  background: var(--tag-bg);
+  color: var(--accent);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.reference { margin-top: 1rem; font-size: 0.95rem; }
+
+/* CSS Grid: en móvil, UNA columna (las tarjetas una debajo de otra) */
+.skills-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.project { display: flex; flex-direction: column; }
+.project p { flex: 1; } /* empuja el enlace al fondo para que todas las tarjetas se alineen */
+
+/* --- Contacto y pie --- */
+.contact { text-align: center; }
+.contact p { margin-bottom: 1.25rem; }
+.social { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; }
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--surface);
+}
+
+/* =========================================================
+   4. MEDIA QUERY: a partir de 768px (tablet / ordenador)
+   "Si la pantalla mide 768px o más, aplica también estas reglas".
+   ========================================================= */
+@media (min-width: 768px) {
+  .nav-links { gap: 1.75rem; font-size: 1rem; }
+  .hero { padding-top: 7rem; padding-bottom: 5rem; }
+
+  /* Ahora sí: 3 columnas iguales (1fr = una fracción del espacio libre) */
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
